@@ -15,14 +15,6 @@ cd ros_simple_calculator/src
 gedit calculator_node.py
 chmod +x calculator_node.py
 
----Create a launch file---
-cd ~/catkin_ws/src/ros_simple_calculator
-mkdir launch
-cd launch
-gedit calculator.launch
-<launch>
-  <node pkg="ros_simple_calculator" type="calculator_node.py" name="calculator" output="screen" />
-</launch>
 
 ---Build the package---
 cd ~/catkin_ws
