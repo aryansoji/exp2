@@ -1,0 +1,33 @@
+---catkin workspace---
+mkdir -p ~/catkin_ws/src
+cd ~/catkin_ws/
+catkin_make
+
+---source it---
+source devel/setup.bash
+
+---Create your ROS package---
+cd ~/catkin_ws/src
+catkin_create_pkg ros_simple_calculator rospy std_msgs
+
+---Create a Python node file---
+cd ros_simple_calculator/src
+gedit calculator_node.py
+chmod +x calculator_node.py
+
+---Create a launch file---
+cd ~/catkin_ws/src/ros_simple_calculator
+mkdir launch
+cd launch
+gedit calculator.launch
+<launch>
+  <node pkg="ros_simple_calculator" type="calculator_node.py" name="calculator" output="screen" />
+</launch>
+
+---Build the package---
+cd ~/catkin_ws
+catkin_make
+source devel/setup.bash
+
+---Run the calculator---
+roslaunch ros_simple_calculator calculator.launch
