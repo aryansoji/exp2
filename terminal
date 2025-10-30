@@ -21,5 +21,8 @@ cd ~/catkin_ws
 catkin_make
 source devel/setup.bash
 
----Run the calculator---
+--run the master -in one terminal--
+roscore
+
+---Run the calculator -in second terminal---
 rosrun ros_simple_calculator calculator_node.py
